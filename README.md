@@ -4,7 +4,7 @@
 
 [![CI](https://github.com/shiftbloom-studio/axiom-llm-training-framework/actions/workflows/ci.yml/badge.svg)](https://github.com/shiftbloom-studio/axiom-llm-training-framework/actions/workflows/ci.yml)
 [![License: AGPL-3.0-or-later](https://img.shields.io/badge/license-AGPL--3.0--or--later-blue.svg)](LICENSE)
-![Python 3.14](https://img.shields.io/badge/python-3.14-blue.svg)
+![Python 3.15](https://img.shields.io/badge/python-3.15-blue.svg)
 
 Axiom asks one research question: does a model trained on structured claims learn epistemic competence better than the same model trained on flat text? Both sides get the same source content, temporal cutoffs, splits, extraction substrate, parameter budget, compute and training schedule. Token parity is only enforced inside the text-rendered arms.
 
@@ -57,7 +57,7 @@ Axiom preserves these rules unless a future accepted ADR explicitly changes them
 Target runtime:
 
 ```text
-Python >=3.14,<3.15
+Python >=3.15,<3.16
 ```
 
 uv is the recommended package manager (the project uses PEP 735 / uv.lock).
@@ -68,8 +68,8 @@ uv is the recommended package manager (the project uses PEP 735 / uv.lock).
 git clone https://github.com/shiftbloom-studio/axiom-llm-training-framework.git
 cd axiom-llm-training-framework
 
-uv python install 3.14
-uv sync --python 3.14 --extra dev
+uv python install 3.15
+uv sync --python 3.15 --extra dev
 
 ./bin/axiom --help
 ```
@@ -81,7 +81,7 @@ The small `bin/axiom` wrapper is a portable launcher. From inside the tree you c
 ### Alternative (non-uv) editable install
 
 ```bash
-python3.14 -m venv .venv
+python3.15 -m venv .venv
 source .venv/bin/activate
 pip install -e ".[dev]"
 pytest
@@ -120,7 +120,7 @@ ModuleNotFoundError: No module named 'hcaps'
 uv pip install -e . --python .venv/bin/python
 
 # Or force via sync
-uv sync --python 3.14 --extra dev --reinstall-package axiom-llm-training-framework
+uv sync --python 3.15 --extra dev --reinstall-package axiom-llm-training-framework
 ```
 
 Running `./bin/axiom --help` (or any subcommand) bypasses the generated shim by launching the editable project directly. If you specifically need the generated shims (`uv run axiom`, activated `axiom`, or `.venv/bin/axiom`) to work directly, run one of the repair commands above.

@@ -15,9 +15,9 @@ never diverge.
 ## Reminders
 
 - **Highest-order paradigm wins.** [docs/concept/HKR_HIGHEST_ORDER_PARADIGM.md](docs/concept/HKR_HIGHEST_ORDER_PARADIGM.md) supersedes every other doc and reminder. If anything implies an invariant fact-core or a closed/low-dimensional context field, the paradigm overrules it — correct toward it.
-- **Python 3.14 only.** The code uses PEP 695 `type` aliases and PEP 758 parenthesis-free
-  `except A, B:` — these are valid on 3.14, not bugs. Run with a 3.14 interpreter
-  (`uv python install 3.14`); don't flag or "fix" that syntax.
+- **Python 3.15 only.** The code uses PEP 695 `type` aliases and PEP 758 parenthesis-free
+  `except A, B:` — these are valid on 3.14+, not bugs. Run with a 3.15 interpreter
+  (`uv python install 3.15`); don't flag or "fix" that syntax.
 - **Ask before crossing a guideline/ADR.** They were Codex-generated and are owner-overrulable, but never break (or silently comply with) one without asking.
 - **No reductions.** Build the full concept at small scale; keep geometry ablatable and gauge-invariant; never emit truth labels.
 - **Do not skip the roadmap gate.** P1 is next, but it starts with a new P1 implementation plan, not archived Plan 1/Plan 2 drafts.

@@ -5,12 +5,12 @@ Thanks for your interest. Axiom is a research codebase, so small and focused pul
 ## Getting started
 
 ```sh
-uv python install 3.14
-uv sync --python 3.14 --extra dev
+uv python install 3.15
+uv sync --python 3.15 --extra dev
 ./bin/axiom --help
 ```
 
-Axiom targets Python 3.14 only. The code uses PEP 695 `type` aliases and PEP 758 `except A, B:` syntax, which are valid on 3.14.
+Axiom targets Python 3.15 only. The code uses PEP 695 `type` aliases and PEP 758 `except A, B:` syntax, which are valid on 3.14 and later.
 
 ## Before you open a PR
 

@@ -123,8 +123,8 @@ Consequences:
 - torch enters at the tensorizer/training stage; the schema, substrate, format,
   store, and falsification layers remain dependency-light and framework-free.
 - The dependency set grows (torch, JAX/jaxlib, optionally transformers and
-  PyTorch Geometric) and CI must cover both engines on Python 3.14. GPU PyTorch
-  on 3.14 may require nightly or source builds until official CUDA `cp314`
+  PyTorch Geometric) and CI must cover both engines on Python 3.15. GPU PyTorch
+  on 3.15 may require nightly or source builds until official CUDA `cp315`
   wheels are published; the data/format/falsification layers are unaffected.
 - Refined by ADR-0011: shared stock-backbone fairness applies only to text-only
   baselines and rollback experiments. The v1 target is a structured-native

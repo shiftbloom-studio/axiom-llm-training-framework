@@ -28,15 +28,15 @@ Text projection is **mandatory** for LLM compatibility and head-to-head comparis
   - + context shuffle, provider ablation, popularity controls, etc.
 - End-to-end: corpus ingress (with provider traces) → AXT compiler → model training (masked multi-objective losses) → AXC-out scoring + text projection metrics → verdict ladder → operator inspect/export/compare.
 - Everything is manifest-backed, hashable, seed-controlled, and (post-P6) snapshots key AXT inputs per run directory.
-- ~195 tests, ruff + mypy + pytest green. Python 3.14 only.
+- ~195 tests, ruff + mypy + pytest green. Python 3.15 only.
 
 **No performance claims are made.** Smoke/mini are runtime and control verification, not benchmarks.
 
 ## How to Run It Yourself (Zero Mystery)
 
 ```bash
-uv python install 3.14
-uv sync --python 3.14 --extra dev
+uv python install 3.15
+uv sync --python 3.15 --extra dev
 
 # Compile a tiny bundle and run a smoke training arm
 uv run axiom axt compile --input examples/axf/v0_1/minimal_dataset.axp \
