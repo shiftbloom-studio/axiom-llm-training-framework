@@ -3,7 +3,7 @@
 **A structured-native LLM training framework for claim-field data.**
 
 [![CI](https://github.com/shiftbloom-studio/axiom-llm-training-framework/actions/workflows/ci.yml/badge.svg)](https://github.com/shiftbloom-studio/axiom-llm-training-framework/actions/workflows/ci.yml)
-[![License: AGPL-3.0-or-later](https://img.shields.io/badge/license-AGPL--3.0--or--later-blue.svg)](LICENSE)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 ![Python 3.15](https://img.shields.io/badge/python-3.15-blue.svg)
 
 Axiom asks one research question: does a model trained on structured claims learn epistemic competence better than the same model trained on flat text? Both sides get the same source content, temporal cutoffs, splits, extraction substrate, parameter budget, compute and training schedule. Token parity is only enforced inside the text-rendered arms.
@@ -325,6 +325,6 @@ Bug reports, reproductions and focused pull requests are welcome. See [CONTRIBUT
 
 Copyright (C) 2026 Shiftbloom Studio.
 
-Axiom is free software: you can redistribute it and/or modify it under the terms of the GNU Affero General Public License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version. See [LICENSE](LICENSE) for the full text.
+Axiom is free software: you can redistribute it and/or modify it under the terms of the MIT License. See [LICENSE](LICENSE) for the full text.
 
-If you run a modified version of Axiom (including the operator UI) as a network service, the AGPL asks you to offer its source code to the users of that service.
+If you run a modified version of Axiom (including the operator UI), keep the copyright and license notice with it.
