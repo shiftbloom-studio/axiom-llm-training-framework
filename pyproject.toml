@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "axiom-llm-training-framework"
-version = "0.1.0"
+version = "1.0.2"
 description = "Structured-native LLM training framework for claim-field substrates."
 readme = "README.md"
 requires-python = ">=3.15,<3.16"
