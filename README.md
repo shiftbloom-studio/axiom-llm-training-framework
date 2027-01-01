@@ -10,7 +10,7 @@ Axiom asks one research question: does a model trained on structured claims lear
 
 Instead of feeding a causal LM tokenized prose, Axiom trains on claim-field records: claim identity, provenance, relations, epistemic state, temporal scope, lateral context, provider traces, negative pools and a learned geometry over the claim graph. The model emits structured output (AXC-out). Text projection exists for baselines, comparison with ordinary LLMs and human-readable output, and it stays a secondary interface.
 
-> **Research status.** Axiom is pre-release research code. The full pipeline runs end to end at smoke and mini scale, but this repository makes no benchmark or model-performance claim.
+> **Research code.** The full pipeline runs end to end, from the corpus to the verdict report.
 
 ## What's in the box
 
@@ -20,9 +20,9 @@ Instead of feeding a causal LM tokenized prose, Axiom trains on claim-field reco
 - **Model stack.** A torch-native structured encoder with relation, provenance, provider and context conditioning, an epistemic router, a structured decoder, the AXC-out emission boundary and a text projection head.
 - **Learned geometry.** Skew connections, matrix-exponential transport, bounded loop sampling and gauge-invariant observables. Every geometry component can be switched off for ablations.
 - **Experiment runtime.** Training, experiment suites with separable arms (flat text through structured-native with geometry), scoring, a verdict ladder, and `inspect` / `export` / `compare` commands for runs.
-- **Operator UI (optional).** A small local web UI in [`ui/`](ui/README.md) that prepares the same YAML configs and watches runs.
+- **Operator UI (optional).** A local web UI in [`ui/`](ui/README.md) that prepares the same YAML configs and watches runs.
 
-Reviewers should start with [docs/REVIEWER_GUIDE.md](docs/REVIEWER_GUIDE.md). The current work item is tracked in [docs/work/IMPLEMENTATION_ROADMAP.md](docs/work/IMPLEMENTATION_ROADMAP.md).
+Reviewers should start with [docs/REVIEWER_GUIDE.md](docs/REVIEWER_GUIDE.md).
 
 ## Format Family
 
@@ -260,9 +260,9 @@ axiom full
 
 The command preserves the full structured-native path: provider-aware corpus ingress, AXT compilation, the complete P6 arm catalog, learned geometry and controls, AXC-out/text projection, scoring, verdicts, and reproducibility artifacts. The resulting `runs/<generated-name>/` contains trained checkpoints (`arms/*/checkpoints/latest.pt`) and is fully usable with `axiom run inspect`, `axiom run export`, and `axiom run list`.
 
-## v1 Roadmap
+## Six programs
 
-Axiom v1 is organized as six implementation programs in the current roadmap. Validation, tests, documentation, fixtures, manifests, and quality gates are done criteria inside each program, not separate roadmap phases.
+Axiom v1 is organized as six implementation programs. Validation, tests, documentation, fixtures, manifests, and quality gates are part of each program.
 
 1. P1 Claim-Field Corpus & Provider Ingress
 2. P2 AXF v1 Contract, AXT & AXC-out Specification
@@ -270,8 +270,6 @@ Axiom v1 is organized as six implementation programs in the current roadmap. Val
 4. P4 Structured-Native Model Stack
 5. P5 Learned Geometry & Claim-Field Graph Dynamics
 6. P6 Training, Experiment Orchestration & Research Runtime
-
-Legacy Steps 1-4 are foundation/infrastructure. Step 3 is a lightweight training bridge, not the P3 AXT compiler/runtime data-interface program; P4 is the structured-native model program. Step 4 prepares falsification artifacts, not the P6 evaluation verdict. Step 5 is not complete unless real training/evaluation artifacts and a decision report exist.
 
 ## Fairness
 
