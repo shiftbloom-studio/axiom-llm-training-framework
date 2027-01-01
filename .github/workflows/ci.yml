@@ -9,12 +9,17 @@ on:
   pull_request:
   workflow_dispatch:
 
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
 jobs:
   quality:
     # Runner comes from the org/repo variable CI_RUNNER (self-hosted label) and falls back to
     # GitHub-hosted. Fork PRs always use GitHub-hosted runners. Public repos use them too
     # (the self-hosted runner group serves private repos only), unless CI_RUNNER_PUBLIC is 'true'.
     runs-on: ${{ (github.event.repository.private || vars.CI_RUNNER_PUBLIC == 'true') && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && vars.CI_RUNNER || 'ubuntu-latest' }}
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
